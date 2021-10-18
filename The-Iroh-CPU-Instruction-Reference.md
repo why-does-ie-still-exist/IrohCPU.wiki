@@ -172,9 +172,19 @@ sub (dest : reg) (source : reg/mem/imm)
 
 ### MOV (0000)
 
-mov (dest : reg) (source : reg/mem/imm)
+**mov (dest : reg) (source : reg/mem/imm)**
 
-mov (dest : mem) (source : reg/imm)
+dest: reg to write to
+
+src: value to write
+
+**mov (dest : mem) (source : reg/imm)**
+
+dest: mem to write to
+
+src: value to write
+
+_Note: this only works with VALUES and values at fixed memory addresses, i.e. moving a reg to a mem will not dereference the reg & write the value in memory, it will just write the value of the reg. GET and WRITE dereference their src._
 
 
 ### JMP (0001)
@@ -185,3 +195,21 @@ jmp (dest : reg/mem/imm)
 ### JEZ (0010)
 
 jez (dest : reg/mem/imm)
+
+
+### GET (0011)
+
+**get (dest: reg) (src: reg/mem)**
+
+dest: reg to write to
+
+src : address of memory to fetch from
+
+
+### WRITE (0100)
+
+**wrt (dest:reg/mem) (src: reg)**
+
+dest: address of memory to write to
+
+src: value to write
